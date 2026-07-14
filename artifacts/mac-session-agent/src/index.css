@@ -1,0 +1,342 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+/* Scan the shared session-ui library so its Tailwind classes are generated. */
+@source "../../../lib/session-ui/src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+
+  --opaque-button-border-intensity: -8;
+
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* Cursor Note: quiet, native, Codex-like light surfaces. */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 10%;
+  --border: 0 0% 91%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 0 0% 91%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 0 0% 91%;
+
+  --primary: 0 0% 10%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 40 5% 96%;
+  --muted-foreground: 0 0% 43%;
+
+  --accent: 40 5% 96%;
+  --accent-foreground: 0 0% 10%;
+
+  --destructive: 5 92% 66%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 0 0% 89%;
+  --ring: 0 0% 20%;
+
+  --app-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, Helvetica, Arial, sans-serif;
+  --app-font-serif: 'Newsreader', Iowan Old Style, Baskerville, Georgia, serif;
+  --app-font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --radius: 0.75rem;
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --sidebar-primary-border: hsl(var(--primary));
+  --sidebar-accent-border: hsl(var(--accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+@keyframes cn-workspace-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cn-workspace-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cn-workspace-slide {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cn-workspace-slide-right {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cn-workspace-rise { animation: cn-workspace-rise 0.5s 0.08s both; }
+.cn-workspace-pop { animation: cn-workspace-pop 0.22s ease-out both; }
+.cn-workspace-slide { animation: cn-workspace-slide 0.22s ease-out both; }
+.cn-workspace-slide-right { animation: cn-workspace-slide-right 0.22s ease-out both; }
+.cn-workspace-primary {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.75rem;
+  background: #17181b;
+  padding: 0.55rem 0.9rem;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dark .cn-workspace-primary { background: #ecece8; color: #191918; }
+
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.1);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+
+  --background: 0 0% 7%;
+  --foreground: 0 0% 94%;
+  --border: 0 0% 18%;
+  --card: 0 0% 9%;
+  --card-foreground: 0 0% 94%;
+  --card-border: 0 0% 18%;
+  --popover: 0 0% 14%;
+  --popover-foreground: 0 0% 94%;
+  --popover-border: 0 0% 21%;
+
+  --primary: 0 0% 94%;
+  --primary-foreground: 0 0% 8%;
+
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 94%;
+
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 63%;
+
+  --accent: 0 0% 15%;
+  --accent-foreground: 0 0% 94%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 0 0% 23%;
+  --ring: 0 0% 80%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "ss01", "cv02", "cv03";
+    letter-spacing: -0.008em;
+  }
+  button, input, textarea, select {
+    font: inherit;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  button:focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 0.18);
+    outline-offset: 2px;
+  }
+  .dark button:focus-visible {
+    outline-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+@layer utilities {
+  .cn-button {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[12px] font-medium text-foreground transition-colors;
+    background: hsl(var(--background));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.075), 0 1px 1px rgba(0, 0, 0, 0.025);
+  }
+  .cn-button:hover {
+    background: rgba(0, 0, 0, 0.035);
+  }
+  .dark .cn-button {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  .dark .cn-button:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .cn-button-primary {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    box-shadow: none;
+  }
+  .cn-button-primary:hover {
+    background: hsl(var(--foreground) / 0.86);
+  }
+  .cn-icon-button {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-[16px] text-muted-foreground transition-colors;
+  }
+  .cn-icon-button:hover {
+    background: rgba(0, 0, 0, 0.04);
+    color: hsl(var(--foreground));
+  }
+  .dark .cn-icon-button:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .cn-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .cn-scrollbar:hover {
+    scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+  }
+  .dark .cn-scrollbar:hover {
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+  .cn-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .cn-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .cn-scrollbar::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    background-clip: padding-box;
+  }
+  .cn-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.16);
+  }
+  .dark .cn-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+  .cn-document h1 {
+    @apply mt-2 text-[28px] font-semibold leading-[1.2] tracking-[-0.035em] text-foreground;
+  }
+  .cn-document h2 {
+    @apply text-[17px] font-semibold tracking-[-0.02em] text-foreground;
+  }
+  .cn-eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground;
+  }
+  .cn-lead {
+    @apply mt-4 max-w-[720px] text-[15px] leading-7 text-muted-foreground;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
